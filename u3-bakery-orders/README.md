@@ -8,7 +8,7 @@ The menu had to show cakes with their fillings and price, and items sold by the 
 
 ## What was built
 
-A window with a cake menu and a drinks menu, a current order with a running total, and an order history. The menu has three cakes and three sodas. Orders are saved in a list and can be opened again from the history. A "Make Cake" window lets the user build a cake from a filling, a size and a cake type, which is added to the current order.
+A window with a cake menu and a drinks menu, a current order with a running total, and an order history. The menu has three cakes and three sodas. Orders are saved in a list and can be opened again from the history. A "Make Cake" window lets the user build a cake from two fillings, a size and a cake type, and the new cake is added to the cake menu.
 
 ## How it works
 
