@@ -2,7 +2,7 @@
 
 Assignments from this course at Malmö University. The course started with programming basics in Java, such as variables, selection, loops, methods and arrays, and went on to classes and objects, relations between classes, inheritance, polymorphism and interfaces. It also covered the MVC pattern, Javadoc, exceptions, graphical interfaces with event handling, and reading and writing files, with UML diagrams used to plan the solutions.
 
-The four assignments get bigger step by step, from a console program with arrays to a complete game with a graphical interface.
+The four assignments get bigger step by step. U1 is a console program built on a two-dimensional array and input checks without exceptions. U2 moves the same guest list into classes and objects behind a Swing window, with the array of objects managed by hand. U3 adds inheritance, an abstract class, an interface and enums with their own data, with a strict split between model, view and controller. U4 is a complete two-player game with a graphical interface, polymorphic game elements and a highscore list saved to a file. U3 and U4 were group assignments.
 
 | Assignment | Folder | What it does |
 |---|---|---|
