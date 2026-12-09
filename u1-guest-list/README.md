@@ -8,7 +8,7 @@ The guest list is a two-dimensional `String` array with a name and an age for ea
 
 ## What was built
 
-All the menu choices, with the methods from the skeleton filled in. Separate helper methods read and check the input, so a choice outside the list or on an empty place is asked for again. The statistics show the number of guests, adults and children, and the name and age of the oldest and youngest guest.
+All the menu choices, with the methods from the skeleton filled in. Separate helper methods read and check the input, so a place outside the list is asked for again and an empty place gives an error message. The statistics show the number of guests, adults and children, and the name and age of the oldest and youngest guest.
 
 ## How it works
 
