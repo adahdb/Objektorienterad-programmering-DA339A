@@ -1,0 +1,11 @@
+# IDE and build output
+.idea/
+*.iml
+out/
+*.class
+
+# Created when the U4 game runs
+highscore.txt
+
+# OS files
+.DS_Store
