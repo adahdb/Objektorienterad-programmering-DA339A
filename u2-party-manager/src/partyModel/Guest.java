@@ -43,7 +43,7 @@ public class Guest {
        If the parameter for the Address-object is null create an Address-object
        by using the default constructor for class Address.
      */
-        public Guest(String firstName, String LastName, int age, Address adress) {
+        public Guest(String firstName, String lastName, int age, Address address) {
             this.firstName = (firstName == null || firstName.isBlank()) ? "Empty" : firstName;
             this.lastName = (lastName == null || lastName.isBlank()) ? "Empty" : lastName;
             this.age = (age < 0) ? 0 : age;
@@ -60,7 +60,7 @@ public class Guest {
        parameters for this object is an empty string or null.
    */
 
-    public Guest (String firstName, String LastName, int age, Address adress, String street, String zipCode, String city, Countries country) {
+    public Guest (String firstName, String lastName, int age, Address address, String street, String zipCode, String city, Countries country) {
         this.firstName = (firstName == null || firstName.isBlank()) ? "Empty" : firstName;
         this.lastName = (lastName == null || lastName.isBlank()) ? "Empty" : lastName;
         this.age = (age < 0) ? 0 : age;

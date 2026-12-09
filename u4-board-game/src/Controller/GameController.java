@@ -99,7 +99,7 @@ public class GameController {
                 continue;
             }
 
-            if (hasAdjacentMystery(randomRow, randomCol)) {
+            if (tiles[randomRow][randomCol].isMystery() || hasAdjacentMystery(randomRow, randomCol)) {
                 continue;
             }
 
@@ -187,18 +187,17 @@ public class GameController {
         tiles[row][col].setOccupied(true);
         tiles[row][col].setOwner(currentPlayer);
         currentPlayer.setHasPlacedFirstTile(true);
+        gameView.markTile(row, col, currentPlayer.getMark());
 
         for (int[] dir : directions) {
             checkDirection(row, col, dir[0], dir[1], currentPlayer, otherPlayer);
         }
-        currentPlayer.addOccupiedTile();
+        updateScores();
 
         if (checkGameOver()) {
             handleGameOver();
             return;
         }
-
-        gameView.markTile(row, col, currentPlayer.getMark());
 
         switchTurns();
 
@@ -377,6 +376,23 @@ public class GameController {
     }
 
     /**
+     * Räknar om båda spelarnas poäng utifrån hur många pjäser de har på spelplanen.
+     */
+    private void updateScores() {
+        for (Player player : players) {
+            int count = 0;
+            for (Tile[] row : tiles) {
+                for (Tile tile : row) {
+                    if (tile.isOccupied() && tile.getOwner() == player) {
+                        count++;
+                    }
+                }
+            }
+            player.setAmountOfOccupiedTiles(count);
+        }
+    }
+
+    /**
      * Kontrollerar om spelet är slut, det vill säga om spelplanen är
      * full eller om alla utplacerade Mysterium har aktiverats.
      *
@@ -398,7 +414,7 @@ public class GameController {
     private boolean isBoardFull() {
         for (int i = 0; i < tiles.length; i++) {
             for (int j = 0; j < tiles[0].length; j++) {
-                if (!tiles[i][j].isOccupied()) {
+                if (!tiles[i][j].isOccupied() && !tiles[i][j].isMystery()) {
                     return false;
                 }
             }
@@ -465,7 +481,8 @@ public class GameController {
      */
     public String winnerName(String name) {
         if (name != null) {
-            int score = currentPlayer.getAmountOfTilesOccupied();
+            Player winner = getMatchWinner();
+            int score = (winner != null) ? winner.getAmountOfTilesOccupied() : 0;
             highscore.addEntry(name, score);
             highscore.saveToFile("highscore.txt");
         }

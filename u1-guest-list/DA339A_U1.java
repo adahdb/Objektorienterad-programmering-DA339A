@@ -63,11 +63,10 @@ public class DA339A_U1 {
     // Add your code here
 
     for (int i = 0; i < guestList.length; i++) {
-      System.out.print(i + ". " + guestList[i][0] + ", ");
-      for (int j = 0; j < guestList[i].length; j++) {
-        System.out.print(guestList[i][1]);
-
-
+      if (guestList[i][0].equals("")) {
+        System.out.print(i + ". Platsen är tom");
+      } else {
+        System.out.print(i + ". " + guestList[i][0] + ", " + guestList[i][1]);
       }
       System.out.println();
            
@@ -92,8 +91,10 @@ public class DA339A_U1 {
     int numberOfGuests = 0;
     int numerOfadults = 0;
     int childGuests = 0;
-    int oldestGuestAge = 0;
-    int youngestGuest = 100;
+    int oldestGuestAge = -1;
+    int youngestGuest = Integer.MAX_VALUE;
+    String oldestGuestName = "";
+    String youngestGuestName = "";
 
 
     for (int i = 0; i < guestList.length; i++) { 
@@ -102,11 +103,11 @@ public class DA339A_U1 {
         
         numberOfGuests++;
   
-        if(Integer.parseInt(guestList[i][1]) >= 13) {
+        if(Integer.parseInt(guestList[i][1]) > 13) {
           numerOfadults++;
         }
 
-        if (Integer.parseInt(guestList[i][1]) < 13) {
+        if (Integer.parseInt(guestList[i][1]) <= 13) {
           childGuests++;
         }
         
@@ -114,15 +115,17 @@ public class DA339A_U1 {
     }
 
     
-    for (int i = 0; i < guestList.length-1; i++) {
+    for (int i = 0; i < guestList.length; i++) {
       if (guestList[i][1]!= "") {
         int currentAge = Integer.parseInt(guestList[i][1]);
         if (currentAge > oldestGuestAge) {
           oldestGuestAge = currentAge;
+          oldestGuestName = guestList[i][0];
         }
 
         if (currentAge < youngestGuest) {
           youngestGuest = currentAge;
+          youngestGuestName = guestList[i][0];
         }
       }
     }
@@ -133,8 +136,12 @@ public class DA339A_U1 {
     System.out.println("Totalt antal gäster: " + numberOfGuests);
     System.out.println("Antalet vuxna gäster är: " + numerOfadults);
     System.out.println("Antalet unga gäster är: " + childGuests);
-    System.out.println("Den äldsta gästen är: " + oldestGuestAge);
-    System.out.println("Den yngsta gästen är: " + youngestGuest);
+    if (numberOfGuests == 0) {
+      System.out.println("Det finns inga gäster i listan.");
+    } else {
+      System.out.println("Den äldsta gästen är: " + oldestGuestName + ", " + oldestGuestAge);
+      System.out.println("Den yngsta gästen är: " + youngestGuestName + ", " + youngestGuest);
+    }
 
 
   }
@@ -191,9 +198,8 @@ public class DA339A_U1 {
       }
       //om plats är tom
       else if (checkIfEmpty(index)) {
-        while (checkIfEmpty(index)) {
-          index = notEmptyPlaceInput(index);
-        }
+        System.out.println("Platsen du angav är tom.");
+        return;
       }
     }
     
@@ -224,9 +230,8 @@ public class DA339A_U1 {
       }
       //om plats är tom
       else if (checkIfEmpty(index)) {
-        while (checkIfEmpty(index)) {
-          index = notEmptyPlaceInput(index);
-        }
+        System.out.println("Platsen du angav är tom.");
+        return;
       }
     }
     
@@ -257,9 +262,8 @@ public class DA339A_U1 {
       }
       //om plats är tom
       else if (checkIfEmpty(index)) {
-        while (checkIfEmpty(index)) {
-          index = notEmptyPlaceInput(index);
-        }
+        System.out.println("Platsen du angav är tom.");
+        return;
       }
     }
 
@@ -546,14 +550,6 @@ public class DA339A_U1 {
   }
   }
 
-  public static int notEmptyPlaceInput(int index) {
-    Scanner input = new Scanner(System.in);
-    while (checkIfEmpty(index)) {
-      System.out.println("Platsen du angav är tom. Ange en plats med en gäst");
-      index = input.nextInt();
-    }
-    return index;
-  }
 
 
 

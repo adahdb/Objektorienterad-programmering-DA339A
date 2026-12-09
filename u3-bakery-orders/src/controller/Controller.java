@@ -6,7 +6,6 @@ import view.MainFrame;
 import view.ButtonType;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 /**
  * Klassen Controller hanterar logiken för applikationen och interaktionen mellan boundry och entity.
@@ -131,6 +130,9 @@ public class Controller {
         }
         combinedOrderArray.clear();
         totalOrderCost = 0;
+        selectedCakes.clear();
+        selectedSodas.clear();
+        customCakeObject.clear();
     }
 
     /**
@@ -188,42 +190,23 @@ public class Controller {
     }
 
     /**
-     * Hanterar anpassade tårtattribut.
+     * Skapar en ny tårta av det som valdes i fönstret och lägger till den i tårtmenyn.
      *
-     * @param customCakeAttributes Attribut för den anpassade tårtan.
-     * @param selectedFirstFillingIndex Index för den valda fyllningen.
+     * @param selectedFirstFillingIndex Index för den första valda fyllningen.
+     * @param selectedSecondFillingIndex Index för den andra valda fyllningen.
      * @param selectedSizeIndex Index för den valda storleken.
      * @param selectedCakeTypeIndex Index för den valda tårttypen.
      */
-    public void handleCustomCakeType(String[] customCakeAttributes, int selectedFirstFillingIndex, int selectedSizeIndex, int selectedCakeTypeIndex) {
-        Cake tempCake = new Cake();
-        //Konvertera customCakeAttributes till en ArrayList och lägg till i combinedOrderArray
-        combinedOrderArray.addAll(Arrays.asList(customCakeAttributes));
-
-        combinedOrderArray.add("BasePrice: " + tempCake.getBasePrice());
-        totalOrderCost += Filling.getPriceForCalculations(selectedFirstFillingIndex);
-        totalOrderCost += Size.getPriceForCalculation(selectedSizeIndex);
-        totalOrderCost += tempCake.getBasePrice();
-        createCustomCakeObject(selectedFirstFillingIndex, selectedSizeIndex, selectedCakeTypeIndex);
-        mainFrame.populateRightPanel(combinedOrderArray.toArray(new String[0]));
-        updateCostLabel(totalOrderCost);
-    }
-
-    /**
-     * Skapar ett anpassat tårtobjekt av det som angavs.
-     *
-
-     * @param selectedFirstFillingIndex Index för den valda fyllningen.
-     * @param selectedSizeIndex Index för den valda storleken.
-     * @param selectedCakeTypeIndex Index för den valda tårttypen.
-     */
-    public void createCustomCakeObject(int selectedFirstFillingIndex, int selectedSizeIndex, int selectedCakeTypeIndex) {
+    public void handleCustomCakeType(int selectedFirstFillingIndex, int selectedSecondFillingIndex, int selectedSizeIndex, int selectedCakeTypeIndex) {
         Size size = Size.values()[selectedSizeIndex];
         CakeType cakeType = CakeType.values()[selectedCakeTypeIndex];
-        Filling filling = Filling.values()[selectedFirstFillingIndex];
-        customCakeObject.add(new Cake(size, cakeType, filling));
+        Filling firstFilling = Filling.values()[selectedFirstFillingIndex];
+        Filling secondFilling = Filling.values()[selectedSecondFillingIndex];
+        cakeOptionArray.add(new Cake(size, cakeType, firstFilling, secondFilling));
 
-        mainFrame.enableOrderButton();
+        if (currentLeftMenu == ButtonType.Cake) {
+            setToCakeMenu();
+        }
         mainFrame.enableCreateNewCakeTypeButton();
     }
 

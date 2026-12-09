@@ -17,11 +17,11 @@ public class CustomCakeFrame extends JFrame implements ActionListener {
     private MainFrame mainFrame;
     private JPanel mainPanel;
     private JComboBox<String> fillingsComboBox;
+    private JComboBox<String> secondFillingsComboBox;
     private JComboBox<String> sizeComboBox;
     private JComboBox<String> CakeTypeComboBox;
     private JButton saveButton;
     private Controller controller;
-    private String[] customCakeAttributes = new String[3];
 
     /**
      * Konstruktor som initierar CustomCakeFrame med en controller och huvudfönster.
@@ -48,6 +48,8 @@ public class CustomCakeFrame extends JFrame implements ActionListener {
         String[] fillings = Filling.getFillingsName();
         fillingsComboBox = new JComboBox<>(fillings);
         mainPanel.add(fillingsComboBox);
+        secondFillingsComboBox = new JComboBox<>(fillings);
+        mainPanel.add(secondFillingsComboBox);
 
         String[] sizes = Size.getSizeName();
         sizeComboBox = new JComboBox<>(sizes);
@@ -97,13 +99,11 @@ public class CustomCakeFrame extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == saveButton) {
-            customCakeAttributes[0] = (String) CakeTypeComboBox.getSelectedItem();
             int selectedCakeTypeIndex = CakeTypeComboBox.getSelectedIndex();
-            customCakeAttributes[1] = (String) fillingsComboBox.getSelectedItem();
             int selectedFillingIndex = fillingsComboBox.getSelectedIndex();
-            customCakeAttributes[2] = (String) sizeComboBox.getSelectedItem();
+            int selectedSecondFillingIndex = secondFillingsComboBox.getSelectedIndex();
             int selectedSizeIndex = sizeComboBox.getSelectedIndex();
-            controller.handleCustomCakeType(customCakeAttributes, selectedFillingIndex, selectedSizeIndex, selectedCakeTypeIndex);
+            controller.handleCustomCakeType(selectedFillingIndex, selectedSecondFillingIndex, selectedSizeIndex, selectedCakeTypeIndex);
         }
     }
 }
